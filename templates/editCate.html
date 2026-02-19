@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" 
+    crossorigin="anonymous">
+</head>
+<body>
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+  <!-- Navbar -->
+
+  <nav class="navbar navbar-expand-lg  bg-secondary  shadow">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="#"> Inventory System</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse  text-center" id="navbarNav">
+      <ul class="navbar-nav mx-auto  gap-3">
+        <li class="nav-item"><a class="nav-link " href="{{url_for('category')}}">Categories</a></li>
+        <li class="nav-item"><a class="nav-link " href="#">Suppliers</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Product</a></li>
+      </ul>
+
+      <a href="/logout" class="btn btn-light btn-sm fw-semibold">Logout</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Add Category -->
+
+<div class="container vh-100 d-flex justify-content-center align-items-center">
+        <div class="row justify-center " style="width:1000px;">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-header text-center bg-secondary text-white">
+                        <h4>Admin</h4>
+                    </div>
+                    <div class="card-body">
+                        <form action="../updateCat" method="post">
+                             <div class="mb-3">
+                                <label class="form-label">Category ID</label>
+                                <input type="text" name="cateId" value="{{category[0]}}" class="form-control"placeholder="Enter Category Name" required readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Category Name</label>
+                                <input type="text" name="cateName"  value="{{category[1]}}"  class="form-control"placeholder="Enter Category Name" required>
+                            </div>
+                             <div class="mb-3">
+                                <label class="form-label">Description</label>
+                                <input type="textarea" name="cateDes"  value="{{category[2]}}" class="form-control"placeholder="Enter Description" required>
+                            </div>
+                              <div class="mb-3">
+                                   <label class="form-label">Status</label><br>
+                                   <div class="form-check form-check-inline">
+                                    <input type="radio" class="form-check-input" name="status" value="Active"  {% if category[3] == 'Active' %} checked{% endif %} required>
+                                    <label class="form-check-label" >Active</label>
+                             </div>
+                             <div class="form-check form-check-inline">
+                                 <input type="radio" class="form-check-input" name="status"  value="Inactive" {% if category[3] == 'Inactive' %}checked{% endif %} required>
+                                 <label class="form-check-label" >Inactive</label>
+                            </div>
+                           </div>
+                           
+                            <div class="d-flex gap-3">
+                                <button type="submit" name="Update" value="Update"class="btn btn-success">Save</button>
+                                <a href="/category" class="btn btn-danger text-decoration-none"> Cancel</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
